@@ -1,0 +1,16 @@
+---
+kind: Pod
+apiVersion: v1
+metadata:
+  name: nginx-liveness
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:1.14
+      ports:
+        - containerPort: 80
+      livenessProbe: 
+        httpGet:
+          path: /
+          port: 80
+

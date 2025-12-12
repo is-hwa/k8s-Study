@@ -1,0 +1,29 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name:  prodns
+---
+kind: Pod
+apiVersion: v1
+metadata:
+  name: myweb
+  namespace: prodns
+spec:
+  containers:
+    - name: myweb-container
+      image: nginx:1.14
+      ports:
+        - containerPort: 80
+      resources:
+        requests:
+          memory: "500Mi"
+          cpu: "200m"
+        limits:
+          memory: "1Gi"
+          cpu: "1"
+      env:
+      - name: DB_ID
+        value: developer
+      - name: DB_PASS
+        value: developer

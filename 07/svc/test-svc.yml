@@ -1,0 +1,12 @@
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: clusterip-svc
+spec:
+  type: ClusterIP
+  selector: 
+    app: webapp
+  ports:
+    - port: 80
+      targetPort: 80
